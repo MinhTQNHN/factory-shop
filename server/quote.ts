@@ -32,6 +32,6 @@ export function quote(lines: readonly CartLine[], coupon: string | null = null):
   const shipping = subtotal === 0 || subtotal >= FREE_SHIPPING_FROM ? 0 : SHIPPING;
   const percent = coupon ? COUPONS[coupon.trim().toUpperCase()] : 0;
   if (percent === undefined) throw new QuoteError("This coupon is not valid.");
-  const discount = Math.round(((subtotal + shipping) * percent) / 100);
+  const discount = Math.round((subtotal * percent) / 100);
   return { subtotal, discount, shipping, total: subtotal + shipping - discount };
 }
