@@ -12,6 +12,10 @@ describe("quote", () => {
     expect(quote([])).toEqual({ subtotal: 0, discount: 0, shipping: 0, total: 0 });
   });
 
+  it("takes a coupon off the goods, not the shipping", () => {
+    expect(quote([{ productId: "mug", quantity: 1 }], "WELCOME10")).toEqual({ subtotal: 1200, discount: 120, shipping: 500, total: 1580 });
+  });
+
   it("takes a coupon in any case", () => {
     expect(quote([{ productId: "tee", quantity: 4 }], "welcome10")).toEqual({ subtotal: 10000, discount: 1000, shipping: 0, total: 9000 });
   });
