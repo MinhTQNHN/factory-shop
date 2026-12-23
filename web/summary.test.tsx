@@ -10,3 +10,13 @@ it("shows the discount only when there is one", () => {
   expect(off).toContain("-$10.00");
   expect(off).toContain("Free");
 });
+
+it("groups the thousands from $1,000 up", () => {
+  const large = renderToStaticMarkup(<Summary quote={{ subtotal: 125000, discount: 100000, shipping: 500, total: 123456789 }} />);
+  expect(large).toContain("<dd>$1,250.00</dd>");
+  expect(large).toContain("<dd>-$1,000.00</dd>");
+  expect(large).toContain("<dd>$5.00</dd>");
+  expect(large).toContain("$1,234,567.89");
+  const small = renderToStaticMarkup(<Summary quote={{ subtotal: 99999, discount: 0, shipping: 0, total: 99999 }} />);
+  expect(small).toContain("<dd>$999.99</dd>");
+});
