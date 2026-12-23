@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "stack": "react-node",
+  "install": "npm ci",
+  "commands": {
+    "typecheck": "npm run typecheck",
+    "lint": "npm run lint",
+    "test": "npm test",
+    "build": "npm run build"
+  },
+  "ciChecks": ["ci"]
+}
